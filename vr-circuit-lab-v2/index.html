@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VR Цахилгаан Хэлхээний Симуляци — Three.js & WebXR</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <!-- Зүүн дээд хяналтын самбар (Алхам 17, 18) -->
+  <div id="ui-hud">
+    <div class="hud-header">
+      <div>
+        <h1>VR Цахилгаан Хэлхээний Симуляци</h1>
+        <span class="subtitle">Three.js & WebXR • R₁ = 10Ω, R₂ = 20Ω (R_нийт = 30Ω)</span>
+      </div>
+      <span id="status-badge" class="badge badge-normal">Хэвийн</span>
+    </div>
+
+    <div class="readout-grid">
+      <div class="readout-card">
+        <span class="label">Хүчдэл (U)</span>
+        <strong id="val-voltage">6.0 V</strong>
+      </div>
+      <div class="readout-card">
+        <span class="label">Гүйдэл (I)</span>
+        <strong id="val-current">0.00 A</strong>
+      </div>
+      <div class="readout-card">
+        <span class="label">Чадал (P)</span>
+        <strong id="val-power">0.00 W</strong>
+      </div>
+      <div class="readout-card">
+        <span class="label">Switch</span>
+        <strong id="val-switch" class="state-off">OFF</strong>
+      </div>
+    </div>
+
+    <div id="controls" class="controls-row">
+      <button id="switchBtn" class="btn-toggle">ON / OFF (Switch: OFF)</button>
+      <button id="decreaseBtn" class="btn-step">Voltage -</button>
+      <button id="increaseBtn" class="btn-step">Voltage +</button>
+    </div>
+
+    <div class="extra-controls">
+      <button id="faultBtn" class="btn-warn" title="Богино холболт / Хэт ачаалал турших">
+        Хэвийн бус төлөв: Унтраалттай
+      </button>
+      <button id="logRowBtn" class="btn-secondary">
+        + Хүснэгтэд бичих
+      </button>
+    </div>
+
+    <div id="warning-banner" class="warning-banner hidden">
+      ⚠️ АНХААР: Хэлхээнд хэт гүйдэл / богино холболт үүслээ! (R_богино = 5Ω)
+    </div>
+
+    <p class="help-hint">
+      Mouse: Чирж эргүүлэх • 3D объект дээр дарах: Switch, Voltage + / - • WebXR: Controller laser (selectstart) болон WebXR Emulator дэмжинэ.
+    </p>
+  </div>
+
+  <!-- Баруун дээд туршилтын үр дүн бүртгэх хүснэгт (Алхам 19 + Нэмэлт даалгавар) -->
+  <div id="log-panel">
+    <div class="log-header">
+      <h2>Туршилтын үр дүн (Автомат бүртгэл)</h2>
+      <div class="log-actions">
+        <button id="exportCsvBtn" class="btn-mini">CSV татах</button>
+        <button id="clearLogBtn" class="btn-mini btn-danger">Цэвэрлэх</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table id="experiment-table">
+        <thead>
+          <tr>
+            <th>№</th>
+            <th>Унтраалга</th>
+            <th>Хүчдэл (V)</th>
+            <th>Гүйдэл (A)</th>
+            <th>Чадал (W)</th>
+            <th>Чийдэн</th>
+          </tr>
+        </thead>
+        <tbody id="log-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
